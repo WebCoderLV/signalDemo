@@ -1,0 +1,71 @@
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="text-center mb-4">
+      <h2 class="display-6">📝 Basic Weather Form</h2>
+      <p class="text-muted">Simple form with inline validation</p>
+    </div>
+
+    <div class="card shadow">
+      <div class="card-body">
+        <form (submit)="$event.preventDefault()">
+          
+          <!-- City Field -->
+          <div class="mb-3">
+            <label for="city" class="form-label">City</label>
+            <input
+              id="city"
+              type="text"
+              class="form-control"
+              [field]="weatherForm.city"
+              placeholder="Enter city name"
+            />
+            @if (showErrors(weatherForm.city().errors(), weatherForm.city().touched())) {
+              @for (error of weatherForm.city().errors(); track $index) {
+                <div class="text-danger small mt-1">{{ error.message }}</div>
+              }
+            }
+          </div>
+
+          <!-- Country Field -->
+          <div class="mb-3">
+            <label for="country" class="form-label">Country</label>
+            <input
+              id="country"
+              type="text"
+              class="form-control"
+              [field]="weatherForm.country"
+              placeholder="Enter country name"
+            />
+            @if (showErrors(weatherForm.country().errors(), weatherForm.country().touched())) {
+              @for (error of weatherForm.country().errors(); track $index) {
+                <div class="text-danger small mt-1">{{ error.message }}</div>
+              }
+            }
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="button"
+            (click)="onSubmit()"
+            [disabled]="!weatherForm().valid()"
+            class="btn btn-primary w-100"
+          >
+            Get Weather
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="alert alert-info mt-4">
+      <h5 class="alert-heading">💡 What You're Learning</h5>
+      <ul class="mb-0">
+        <li><strong>form():</strong> Create a Signal Form from a data signal</li>
+        <li><strong>[field]:</strong> Bind input to form field (two-way)</li>
+        <li><strong>required():</strong> Built-in validator for required fields</li>
+        <li><strong>minLength():</strong> Validate minimum text length</li>
+        <li><strong>.errors():</strong> Access validation errors as a signal</li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="text-center mb-5">
+  <h1 class="display-4 mb-3">Welcome to Angular 21 Signal Forms Demo!</h1>
+  <p class="lead text-muted">
+    Explore the new experimental Signal Forms API in Angular 21. This demo showcases various
+    features and patterns for building reactive forms with signals.
+  </p>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <div class="display-1 mb-3">📝</div>
+        <h3 class="card-title">Basic Forms</h3>
+        <p class="card-text">
+          Learn the fundamentals of Signal Forms with a simple weather query form using inline
+          validation.
+        </p>
+        <a routerLink="/basic" class="btn btn-primary">Try it →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <div class="display-1 mb-3">📋</div>
+        <h3 class="card-title">Dynamic Arrays</h3>
+        <p class="card-text">
+          See how to handle dynamic form arrays with `applyEach` for validating multiple locations.
+        </p>
+        <a routerLink="/dynamic-arrays" class="btn btn-primary">Try it →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <div class="display-1 mb-3">✅</div>
+        <h3 class="card-title">Custom Validation</h3>
+        <p class="card-text">
+          Discover advanced validation techniques including custom validators and cross-field
+          validation.
+        </p>
+        <a routerLink="/custom-validation" class="btn btn-primary">Try it →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h3 class="card-title">What are Signal Forms?</h3>
+    <p class="card-text">
+      Signal Forms is Angular 21's experimental approach to reactive forms that treats your data
+      model as the single source of truth. Instead of managing form state separately, forms become a
+      reactive view of your data signals.
+    </p>
+
+    <h5 class="mt-4">Key Benefits:</h5>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">
+        <strong>Reduced Complexity:</strong> No more FormBuilder, FormGroup boilerplate
+      </li>
+      <li class="list-group-item">
+        <strong>Type Safety:</strong> Full TypeScript type inference throughout
+      </li>
+      <li class="list-group-item">
+        <strong>Better Performance:</strong> Fine-grained reactivity with signals
+      </li>
+      <li class="list-group-item">
+        <strong>Composable Validation:</strong> Reusable schemas and validators
+      </li>
+      <li class="list-group-item">
+        <strong>Cleaner Templates:</strong> Direct field navigation without .get()
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Quick Example:</h5>
+    <div class="bg-light p-3 rounded">
+      <p class="mb-2"><strong>1. Define your data model:</strong></p>
+      <p class="ms-3 mb-3"><code>const userData = signal(data)</code></p>
+
+      <p class="mb-2"><strong>2. Create a form with validation:</strong></p>
+      <p class="ms-3 mb-3"><code>const userForm = form(userData, validators)</code></p>
+
+      <p class="mb-2"><strong>3. Bind to template:</strong></p>
+      <p class="ms-3 mb-0"><code>&lt;input [field]="userForm.name" /&gt;</code></p>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-warning">
+  <strong>⚠️ Note:</strong> Signal Forms is currently experimental in Angular 21. The API may change
+  before it becomes stable. This demo uses the latest patterns from the Angular 21 pre-release.
+</div>

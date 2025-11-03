@@ -1,59 +1,127 @@
-# SignalDemo
+# Angular 21 Signal Forms Demo
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.6.
+A comprehensive demonstration of Angular 21's experimental Signal Forms API, showcasing various features and patterns for building reactive forms with signals.
 
-## Development server
+## 🚀 Features
 
-To start a local development server, run:
+This demo includes three main sections:
+
+### 1. Basic Weather Form
+- Simple form with inline validation
+- Signal-based form state management
+- Real-time validation error display
+- Simulated chat interface
+
+### 2. Dynamic Array Form
+- Multiple location inputs using `applyEach`
+- Dynamic add/remove functionality
+- Array-based validation
+- Form state debugging panel
+
+### 3. Custom Validation Form
+- Complex custom validators
+- Cross-field validation (password matching)
+- Password strength indicator
+- Custom error messages
+- Range validation with min/max
+
+## 📚 Key Concepts Demonstrated
+
+- **Data Model as Source of Truth**: Forms reflect signal state
+- **Type-Safe Forms**: Full TypeScript inference
+- **Inline Validation**: Using built-in validators
+- **Custom Validators**: Creating custom validation logic
+- **Cross-Field Validation**: Validating relationships between fields
+- **Dynamic Arrays**: Working with array fields using `applyEach`
+- **Form State Signals**: Accessing valid, dirty, touched, etc.
+
+## 🛠️ Technologies
+
+- **Angular 21.0.0-rc.0**: Using the latest pre-release with Signal Forms
+- **TypeScript**: For type-safe development
+- **Signal Forms API**: Experimental forms package
+
+## 📖 Based On
+
+This demo is based on the comprehensive article:
+[Mastering Angular 21 Signal Forms: A Deep Dive into the Experimental API](https://www.codigotipado.com/p/mastering-angular-21-signal-forms)
+
+## ⚠️ Important Note
+
+Signal Forms is currently **experimental** in Angular 21. The API may change before it becomes stable. This demo uses patterns from the latest Angular 21 pre-release.
+
+### Key API Changes
+
+- The `Control` directive has been renamed to `Field` in Angular 21+ (next.8)
+- Use `[field]="formField"` instead of `[control]="formField"`
+
+## 🏃 Running the Demo
 
 ```bash
-ng serve
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Open browser to http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 📝 Code Highlights
 
-## Code scaffolding
+### Basic Form Creation
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+```typescript
+const userData = signal({ name: '', email: '' });
 
-```bash
-ng generate component component-name
+const userForm = form(userData, (path) => {
+  required(path.name, { message: 'Name is required' });
+  email(path.email, { message: 'Invalid email' });
+});
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Dynamic Arrays
 
-```bash
-ng generate --help
+```typescript
+const data = signal({ locations: [{ city: '', country: '' }] });
+
+const locationForm = form(data, (path) => {
+  applyEach(path.locations, (location) => {
+    required(location.city);
+    required(location.country);
+  });
+});
 ```
 
-## Building
+### Custom Validation
 
-To build the project run:
-
-```bash
-ng build
+```typescript
+validate(path.username, (ctx) => {
+  if (ctx.value().includes(' ')) {
+    return customError({
+      kind: 'no_spaces',
+      message: 'Username cannot contain spaces'
+    });
+  }
+  return null;
+});
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🎯 Learning Objectives
 
-## Running unit tests
+After exploring this demo, you'll understand:
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. How Signal Forms simplify reactive form management
+2. The advantages over traditional reactive forms
+3. Various validation strategies and patterns
+4. Working with dynamic form arrays
+5. Creating reusable validation logic
 
-```bash
-ng test
-```
+## 📄 License
 
-## Running end-to-end tests
+This demo is created for educational purposes. Feel free to use and modify as needed.
 
-For end-to-end (e2e) testing, run:
+## 🙏 Credits
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Article by [Amos Isaila](https://www.codigotipado.com/)
+- Angular Team for the Signal Forms API
